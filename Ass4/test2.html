@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <title>WebGL 3D Texture Mapping Example</title>
+    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1" />
+    <script type="text/javascript" src="glMatrix-0.9.5.min.js"></script>
+    <script type="text/javascript" src="test2.js"></script>
+  </head>
+  <style>
+    .box {
+      margin: auto;
+      border: 2px solid black;
+      background-color: #CFE9DF;
+      max-width: 600px;
+    }
+    .features {
+      margin: auto;
+      margin-left: 20px;
+    }
+    .features h3 {
+      line-height: 0.35;
+    }
+    .features label {
+      line-height: 1.5;
+    }
+    .features button {
+      border: 2px solid blue;
+      border-radius: 10%;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+    .features button:hover {
+      background-color: blue;
+      color: white;
+    }
+  </style>
+  <body onload="webGLStart();">
+    <div class="box">
+    <canvas
+      id="canvas"
+      width="600"
+      height="600"
+    ></canvas>
+    <style>
+      /* #canvas {
+        align-items: center;
+        border: 1px solid black;
+        margin-left: 35%;
+      } */
+    </style>
+    <!-- --------------------------------Image input-------------------------- -->
+    <div  class="features">
+    <label for="img">Select Background Image:</label>
+    <input type="file" id="img" name="img">
+    <br>
+    <label for="img1">Select Foreground Image:</label>
+    <input type="file" id="img1" name="img1">
+    <!-- --------------------------------------Image modes--------------------------- -->
+    <h3 >Image Mode:</h3>
+    <!-- --------------------------------------Background or both-------------------- -->
+    <label for="myCheck">Alpha Blended:</label> 
+    <input type="radio" id="alpha" name="group1" onclick="fun2(this)">
+    <label for="myCheck">Background Only:</label>
+    <input type="radio" id="background" name="group1" onclick="fun2(this)">
+    <!-- ----------------------------------------Gray.....--------------------------- -->
+    <h3>Process Both Image:</h3>
+    <label for="myCheck">GrayScale:</label> 
+    <input type="checkbox" id="1" onclick="myFunction(this)">
+    <label for="myCheck">Sepia:</label> 
+    <input type="checkbox" id="2" onclick="myFunction(this)">
+    <label for="myCheck">Negative:</label> 
+    <input type="checkbox" id="11" onclick="myFunction(this)">
+    <br>
+    <!-- ------------------------------------contrast------------------------------- -->
+    <div class="cont1">
+      <label for="cont1">Contrast:</label>
+      <input type="range" min="-5" max="20" value="0" class="myslider1" id="3">
+    </div>
+    <div class="cont2">
+      <label for="cont2">Brightness:</label>
+      <input type="range" min="-5" max="5" value="0" class="myslider2" id="4">
+    </div>
+    <div class="cont4">
+      <label for="cont4">Saturation:</label>
+      <input type="range" min="-10" max="10" value="0" class="myslider4" id="12">
+    </div>
+    <!-- --------------------------------------Background processing-------------------- -->
+    <h3>Process Background Image:</h3>
+    <!-- --------------------------------smooth like opern---------------------- -->
+    <label for="myCheck">Smooth:</label> 
+    <input type="checkbox" id="5" onclick="myFunction(this)">
+    <label for="myCheck">Gaussian Blur:</label> 
+    <input type="checkbox" id="10" onclick="myFunction(this)">
+    <label for="myCheck">Sharpen:</label> 
+    <input type="checkbox" id="6" onclick="myFunction(this)">
+    <label for="myCheck">Embossing:</label> 
+    <input type="checkbox" id="13" onclick="myFunction(this)">
+    <!-- -----------------------------------embossing para------------------------ --> 
+    <br>
+      <label for="myCheck"><b>Embosing Parameter: </b></label> 
+      <label for="myCheck">Main Diagnol:</label> 
+      <input type="radio" id="Main" name="group2" onclick="fun2(this)">
+      <label for="myCheck">Trans Diagnol:</label>
+      <input type="radio" id="Trans" name="group2" onclick="fun2(this)">
+    <!-- --------------------------Sharpen Intensity---------------------------------- -->
+    <div class="cont5">
+      <label for="cont5"><b>Intensity:</b></label>
+      <input type="range" min="41" max="60" value="50" class="myslider5" id="cont5">
+    </div>
+    <!-- ----------------------------contours------------------------------- -->
+    <label for="myCheck">Gradient:</label> 
+    <input type="checkbox" id="7" onclick="myFunction(this)">
+    <label for="myCheck">Laplacian:</label> 
+    <input type="checkbox" id="8" onclick="myFunction(this)">
+    <label for="myCheck">Pencil Sketch:</label> 
+    <input type="checkbox" id="9" onclick="myFunction(this)">
+    <br>
+    <!-- --------------------------------contours intensity-------------------- -->
+    <div class="cont3">
+      <label for="cont3"><b>Intensity:</b></label>
+      <input type="range" min="0" max="50" value="25" class="myslider3" id="cont3">
+    </div>
+    <!-- -----------------------------------Reset option------------------------ -->
+    <button onclick="Rst(this)" id="on">Reset Scene</button>
+    <button onclick="saveScreenshot()" id="on">SS</button>
+    
+    </div>
+  </div>
+    <!-- -------------------------------------Important------------------------- -->
+    <h3>NOTE: Some special features </h3>
+    <p>It is to note that I have also implemented-: Negatives, Saturation, Gaussian blur, Embossing with two diagnols, Pencil sketch, and all these functionalities are implemented along with their intensities which can be varied as like some other photo editing software.
+    </p>
+    <p>Apart from that multiple checkboxes can be checked and be remebered the order in which checboxes are checked so as to provide user more easy to edit, this is done via maintaining all the checked boxes in map and thus remembered.</p>
+  </body>
+</html>

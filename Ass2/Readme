@@ -1,0 +1,6 @@
+There are 3 files:
+    1. ass2.js -: Main js file.
+    2. ass2.html -: HTML file.
+    3. glMatrix-0.9.5.min.js -: Library file given by sir to access maths.
+
+To run just open html file using live server of vscode or directly in browser, there are some of the extra stuffs which i had added, so please have a look upon them also.

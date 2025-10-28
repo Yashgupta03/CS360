@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <title>WebGL 2D Primitives</title>
+    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1" />
+    <script type="text/javascript" src="glMatrix-0.9.5.min.js"></script>
+    <script type="text/javascript" src="ass1.js"></script>
+  </head>
+
+  <body onload="webGLStart();">
+    <canvas
+      id="examplePrimitiveRender"
+      style="border: none"
+      width="723"
+      height="728"
+    ></canvas>
+    <h2>Change Draw Mode:</h2>
+    <button onclick="fun(this)" id="pv">Point View</button>
+    <button onclick="fun(this)" id="wv">Wireframe view</button>
+    <button onclick="fun(this)" id="sv">Solid View</button>
+    <h2>Extra Stuffs:</h2>
+    <p>Birds moving there wings, along with functionality of car movements with change in size on key 'w' and 's'</p>
+    <h3>Car Movements command with camera also:</h3>
+    <p><b>a/left-arrow:</b> backward, <b>d/right-arrow:</b> forward</p>
+    <p><b>w/up-arrow:</b> left, <b>s/down-arrow:</b> right</p>
+    <h3>To enable night view press 'n' and to enable day view press 'm'</h3>
+  </body>
+</html>

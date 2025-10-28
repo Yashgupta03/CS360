@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <title>WebGL 3D Cube Drawing</title>
+    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1" />
+    <script type="text/javascript" src="glMatrix-0.9.5.min.js"></script>
+    <script type="text/javascript" src="ass2.js"></script>
+  </head>
+
+  <body onload="webGLStart();">
+    <canvas
+      id="yash_ass2"
+      style="border: none"
+      width="1890"
+      height="630"
+    ></canvas>
+    <style>
+      input[type="range"] {
+            width: 30%; /* Set the width to 100% to make it as long as the container */
+            height: 10px;
+            background-color: #397fe7;
+        }
+    </style>
+    
+    <p style="font-size: 30px;font-weight: bold;"><span style="margin-right: 210px;"></span>Per-Face Shading <span style="margin-right: 300px;"></span> Gouraud Shading (Per-Vertex) <span style="margin-right: 250px;"></span> Phong Shading (Per-Fragment) </p>
+    <div class="x_cord">
+      <label for="x_cord"><b>Control Light x-Position:</b></label>
+      <input type="range" min="-20" max="20" value="8" class="myslider1" id="x_cord">
+      <p>x coordinate of light: <span id="demo1"></span></p>
+    </div>
+    <div class="camera_position">
+      <label for="sliderRange"><b>Control Camera Position:</b></label>
+      <input type="range" min="0" max="300" value="20" class="myslider" id="sliderRange">
+      <p>Distance from origin: <span id="demo"></span></p>
+    </div>
+    <h2>Extra Stuff:</h2>
+    <div class="y_cord">
+      <label for="y_cord"><b>Control Light y-Position:</b></label>
+      <input type="range" min="-20" max="20" value="6" class="myslider2" id="y_cord">
+      <p>y coordinate of light: <span id="demo2"></span></p>
+    </div>
+    <div class="z_cord">
+      <label for="z_cord"><b>Control Light z-Position:</b></label>
+      <input type="range" min="-20" max="20" value="12" class="myslider3" id="z_cord">
+      <p>z coordinate of light: <span id="demo3"></span></p>
+    </div>
+    <form>
+      <label for="colorPicker"><b>Choose a color of light:</b></label>
+      <input type="color" id="colorPicker" name="colorPicker" value="#ffffff">
+    </form>
+    <p><b>Select View Mode</b></p>
+    <button onclick="fun(this)" id="pv">Point View</button>
+    <button onclick="fun(this)" id="wv">Wireframe view</button>
+    <button onclick="fun(this)" id="sv">Solid View</button>
+    <p><b>Click to start/stop animation</b></p>
+    <button onclick="fun1(this)" id="on">ANIMMATE</button>
+    <p>NOTE: Here in animation only camera x,z position are changed and not light position so, light is actually fixed.</p>
+  </body>
+</html>
